@@ -226,7 +226,7 @@ class Kit2FiffModel(HasTraits):
             chs = [
                 i
                 for i, ch in enumerate(raw.info["chs"])
-                if ch["kind"] == FIFF.FIFFV_MISC_CH  # ty: ignore[unresolved-attribute]
+                if ch["kind"] == FIFF.FIFFV_MISC_CH  # ty: ignore[missing-attribute]
             ]
             self.misc_chs = chs
             if not chs:
@@ -301,14 +301,14 @@ class Kit2FiffModel(HasTraits):
             try:
                 pts = _read_dig_kit(fname)
                 n_pts = len(pts)
-                if n_pts > KIT.DIG_POINTS:  # ty: ignore[unresolved-attribute]
+                if n_pts > KIT.DIG_POINTS:  # ty: ignore[missing-attribute]
                     msg = (
                         "The selected head shape contains {n} points, "
                         "which is more than the recommended maximum "
                         "({rec}). The file will be automatically "
                         "downsampled.".format(
                             n=n_pts,
-                            rec=KIT.DIG_POINTS,  # ty: ignore[unresolved-attribute]
+                            rec=KIT.DIG_POINTS,  # ty: ignore[missing-attribute]
                         )
                     )
                     if self.show_gui:
@@ -451,7 +451,7 @@ class Kit2FiffModel(HasTraits):
             parent,
         )
         prog.setWindowTitle("Loading SQD data...")
-        prog.setWindowModality(Qt.WindowModal)  # ty: ignore[unresolved-attribute]
+        prog.setWindowModality(Qt.WindowModal)  # ty: ignore[missing-attribute]
         prog.setMinimumDuration(0)
         prog.show()
         try:
@@ -672,7 +672,7 @@ class Kit2FiffPanel(HasTraits):
                 "Overwrite File?",
                 "The file %r already exists. Replace it?" % str(path),
             )
-            if reply != QMessageBox.Yes:  # ty: ignore[unresolved-attribute]
+            if reply != QMessageBox.Yes:  # ty: ignore[missing-attribute]
                 return
 
         self.queue.put((raw, path))
@@ -710,7 +710,7 @@ class Kit2FiffFrame(QMainWindow):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setWindowTitle("KIT to FIFF Conversion")
-        self.setAttribute(Qt.WA_DeleteOnClose, True)  # ty: ignore[unresolved-attribute]
+        self.setAttribute(Qt.WA_DeleteOnClose, True)  # ty: ignore[missing-attribute]
         self.resize(1100, 700)
 
         self.model = _load_model_config()
@@ -1135,9 +1135,9 @@ class Kit2FiffFrame(QMainWindow):
         # Events group -- label-left form layout matching the original mayavi GUI
         eg = QGroupBox("Events")
         eg_form = QFormLayout(eg)
-        eg_form.setLabelAlignment(Qt.AlignRight)  # ty: ignore[unresolved-attribute]
+        eg_form.setLabelAlignment(Qt.AlignRight)  # ty: ignore[missing-attribute]
         eg_form.setFieldGrowthPolicy(
-            QFormLayout.AllNonFixedFieldsGrow  # ty: ignore[unresolved-attribute]
+            QFormLayout.AllNonFixedFieldsGrow  # ty: ignore[missing-attribute]
         )
 
         self._misc_chs_label = QLabel("No SQD file selected...")

@@ -168,7 +168,7 @@ def test_reorder_dialog(qtbot: QtBot, mocker: MockerFixture) -> None:
     src = MarkerPointSource()
     src.points = np.arange(15).reshape(5, 3).astype(float)
     fake_dlg = mocker.Mock()
-    fake_dlg.exec_.return_value = QDialog.Accepted  # ty: ignore[unresolved-attribute]
+    fake_dlg.exec_.return_value = QDialog.Accepted
     fake_dlg.index = [4, 3, 2, 1, 0]
     mocker.patch("mne_kit_gui._marker_gui.ReorderDialog", return_value=fake_dlg)
     src.reorder()
@@ -192,14 +192,14 @@ def test_marker_source_edit(mocker: MockerFixture) -> None:
     new_points = np.arange(15).reshape(5, 3).astype(float) / 10
 
     fake_dlg = mocker.Mock()
-    fake_dlg.exec_.return_value = QDialog.Accepted  # ty: ignore[unresolved-attribute]
+    fake_dlg.exec_.return_value = QDialog.Accepted  # ty: ignore[missing-attribute]
     fake_dlg.points = new_points
     mocker.patch("mne_kit_gui._marker_gui.EditPointsDialog", return_value=fake_dlg)
     src.edit()
     assert_array_equal(src.points, new_points)
 
     # a cancelled dialog leaves the points unchanged
-    fake_dlg.exec_.return_value = QDialog.Rejected  # ty: ignore[unresolved-attribute]
+    fake_dlg.exec_.return_value = QDialog.Rejected  # ty: ignore[missing-attribute]
     src.edit()
     assert_array_equal(src.points, new_points)
 

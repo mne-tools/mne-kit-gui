@@ -6,9 +6,9 @@ build-backend = "setuptools.build_meta"
 name = "mne-kit-gui"
 description = "A module for KIT MEG coregistration."
 readme = "README.rst"
-license = {text = "BSD-3-Clause"}
+license = { text = "BSD-3-Clause" }
 maintainers = [
-  {name = "Christian Brodbeck", email = "christianbrodbeck@me.com"}
+  { name = "Christian Brodbeck", email = "christianbrodbeck@me.com" }
 ]
 requires-python = ">=3.11"
 dynamic = ["version"]
