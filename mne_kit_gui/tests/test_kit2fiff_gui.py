@@ -306,10 +306,10 @@ def test_kit2fiff_model_read_errors(tmp_path: Path, mocker: MockerFixture) -> No
 
     # a head-shape file with too many points triggers automatic downsampling
     big_hsp = tmp_path / "big.txt"
-    pts = np.random.RandomState(0).randn(KIT.DIG_POINTS + 1, 3)  # ty: ignore[unresolved-attribute]
+    pts = np.random.RandomState(0).randn(KIT.DIG_POINTS + 1, 3)  # ty: ignore[missing-attribute]
     np.savetxt(big_hsp, pts)
     model.hsp_file = str(big_hsp)
-    assert 0 < len(model.hsp_raw) <= KIT.DIG_POINTS  # ty: ignore[unresolved-attribute]
+    assert 0 < len(model.hsp_raw) <= KIT.DIG_POINTS  # ty: ignore[missing-attribute]
     mock_msgbox.information.assert_called_once()
 
     # a corrupt SQD file
@@ -494,13 +494,13 @@ def test_kit2fiff_gui(
 
     # Reorder / Edit / Save As open dialogs -> mock them out
     fake_reorder = mocker.Mock()
-    fake_reorder.exec_.return_value = QDialog.Accepted  # ty: ignore[unresolved-attribute]
+    fake_reorder.exec_.return_value = QDialog.Accepted  # ty: ignore[missing-attribute]
     fake_reorder.index = [0, 1, 2, 3, 4]
     mocker.patch("mne_kit_gui._marker_gui.ReorderDialog", return_value=fake_reorder)
     find_child(frame, QPushButton, "mrk1_reorder").click()
 
     fake_edit = mocker.Mock()
-    fake_edit.exec_.return_value = QDialog.Rejected  # ty: ignore[unresolved-attribute]
+    fake_edit.exec_.return_value = QDialog.Rejected  # ty: ignore[missing-attribute]
     mocker.patch("mne_kit_gui._marker_gui.EditPointsDialog", return_value=fake_edit)
     find_child(frame, QPushButton, "mrk1_edit").click()
 

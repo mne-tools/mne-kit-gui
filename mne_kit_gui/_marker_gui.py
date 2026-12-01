@@ -53,7 +53,7 @@ class ReorderDialog(QDialog):
         self._edit = QLineEdit("0 1 2 3 4")
         layout.addWidget(self._edit)
         buttons = QDialogButtonBox(
-            QDialogButtonBox.Ok | QDialogButtonBox.Cancel,  # ty: ignore[unresolved-attribute]
+            QDialogButtonBox.Ok | QDialogButtonBox.Cancel,  # ty: ignore[missing-attribute]
             parent=self,
         )
         buttons.accepted.connect(self._try_accept)
@@ -104,7 +104,7 @@ class EditPointsDialog(QDialog):
             self._spins.append(row)
         layout.addLayout(grid)
         buttons = QDialogButtonBox(
-            QDialogButtonBox.Ok | QDialogButtonBox.Cancel,  # ty: ignore[unresolved-attribute]
+            QDialogButtonBox.Ok | QDialogButtonBox.Cancel,  # ty: ignore[missing-attribute]
             parent=self,
         )
         buttons.accepted.connect(self.accept)
@@ -156,7 +156,7 @@ class MarkerPoints(HasTraits):
                 "Overwrite File?",
                 "The file %r already exists. Should it be replaced?" % str(path),
             )
-            if reply != QMessageBox.Yes:  # ty: ignore[unresolved-attribute]
+            if reply != QMessageBox.Yes:  # ty: ignore[missing-attribute]
                 return
         self.save(path)
 
@@ -219,13 +219,13 @@ class MarkerPointSource(MarkerPoints):  # noqa: D401
     def edit(self) -> None:
         """Open a dialog for manual coordinate entry."""
         dlg = EditPointsDialog(self.points, self.parent)
-        if dlg.exec_() == QDialog.Accepted:  # ty: ignore[unresolved-attribute]
+        if dlg.exec_() == QDialog.Accepted:  # ty: ignore[missing-attribute]
             self.points = dlg.points
 
     def reorder(self) -> None:
         """Prompt for a new point order and apply it."""
         dlg = ReorderDialog(self.parent)
-        if dlg.exec_() == QDialog.Accepted and dlg.index is not None:  # ty: ignore[unresolved-attribute]
+        if dlg.exec_() == QDialog.Accepted and dlg.index is not None:  # ty: ignore[missing-attribute]
             self.points = self.points[dlg.index]
 
     def switch_left_right(self) -> None:
@@ -526,7 +526,7 @@ def _write_dig_points(fname: str | Path, dig_points: np.ndarray) -> None:
     dig_points : numpy.ndarray, shape (n_points, 3)
         Points.
     """
-    from mne import __version__  # ty: ignore[unresolved-import]
+    from mne import __version__  # ty: ignore[missing-module-member]
 
     ext = Path(fname).suffix
     dig_points = np.asarray(dig_points)
