@@ -36,7 +36,7 @@ jobs:
       - name: Create PR
         if: github.event_name != 'pull_request'
         run: |
-          prek auto-update
+          prek update
           git diff && git status --porcelain
           if [[ ! $(git status --porcelain) ]]; then
             echo "No changes to commit"
